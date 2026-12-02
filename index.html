@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingkept · Google Play</title>
+<meta name="description" content="Pingkept guarda el texto de las notificaciones que te llegan, desde que lo activas. Solo para Android.">
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;min-height:100svh;display:flex;justify-content:center;
+    background:radial-gradient(120% 70% at 50% 25%,#34345a 0%,#191b2e 60%,#121320 100%);
+    color:#E4E5EE;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{width:100%;max-width:440px;padding:28px 22px 24px}
+  .brand{font-weight:800;font-size:17px;color:#fff;letter-spacing:-.01em}
+  .brand span{color:#A9ABC0;font-weight:500}
+  h1{font-size:40px;line-height:1.04;margin:18px 0 10px;color:#fff;letter-spacing:-.03em}
+  h1 span{color:#F2B544}
+  .sub{font-size:18px;line-height:1.4;margin:0 0 18px}
+  .shot{display:block;width:100%;height:auto;border-radius:14px}
+  .badge{display:block;margin:14px auto 0;width:240px}
+  .badge img{display:block;width:100%;height:auto}
+  .hint{display:none;margin:6px 0 0;text-align:center;font-size:14px;color:#F2B544}
+  ul{list-style:none;padding:0;margin:18px 0 0;font-size:15px;line-height:1.45;color:#C9CAD8}
+  li{margin:0 0 6px}
+  .foot{margin-top:20px;font-size:11.5px;line-height:1.5;color:#8C8EA6}
+  .foot a{color:#8C8EA6}
+  .test{display:none;margin-top:14px}
+  .test a{display:block;margin:8px 0;padding:12px;border:1px solid #F2B544;border-radius:10px;color:#F2B544;text-align:center;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Pingkept <span>· para Android&trade;</span></div>
+  <h1>¿Lo borró?<br><span>Aquí sigue.</span></h1>
+  <p class="sub">Pingkept guarda el texto de las notificaciones que te llegan, desde que lo activas, si la notificación lo muestra.</p>
+  <img class="shot" src="shot.webp" width="600" height="305" alt="Un mensaje marcado como «Eliminado: 14:12» que sigue visible en Pingkept">
+  <a class="badge" id="play" href="https://play.google.com/store/apps/details?id=com.vladrudoy.notikeep&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio%26utm_campaign%3Dlaunch_es_bio"><img src="badge-es.png" width="646" height="250" alt="Disponible en Google Play"></a>
+  <p class="hint" id="hint">¿No se abre? Toca ⋮ arriba y elige «Abrir en el navegador».</p>
+  <div class="test" id="test"></div>
+  <ul>
+    <li>Solo lo que llegue después de activarlo. Úsalo solo en tu propio teléfono.</li>
+    <li>Sin acceso a internet: Pingkept no envía nada por su cuenta. Sin anuncios.</li>
+    <li>Gratis con límites · Pro: pago único, sin suscripción.</li>
+    <li>Solo para Android.</li>
+  </ul>
+  <div class="foot">Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Android es una marca comercial de Google LLC.<br>
+    <a href="https://vladislav96qwerty.github.io/notikeep-legal/es/privacy.html">Privacidad</a></div>
+</main>
+<script>
+  // ?m=bio|story -> utm_medium and utm_campaign (whitelist only). No automatic redirect.
+  var q = new URLSearchParams(location.search);
+  var m = q.get('m') === 'story' ? 'story' : 'bio';
+  var ref = 'utm_source=instagram&utm_medium=' + m + '&utm_campaign=launch_es_' + m;
+  var pkg = 'com.vladrudoy.notikeep';
+  var https = 'https://play.google.com/store/apps/details?id=' + pkg + '&referrer=' + encodeURIComponent(ref);
+  var market = 'market://details?id=' + pkg + '&referrer=' + encodeURIComponent(ref);
+  var intent = 'intent://details?id=' + pkg + '&referrer=' + encodeURIComponent(ref) +
+    '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(https) + ';end';
+  var MAIN = 'https'; // set after the phone test: 'intent' | 'https' | 'market'
+  var links = {intent: intent, https: https, market: market};
+  document.getElementById('play').href = links[MAIN];
+  if (/Instagram/i.test(navigator.userAgent)) document.getElementById('hint').style.display = 'block';
+  if (q.get('t') === '1') { // temporary test buttons, removed before launch
+    var t = document.getElementById('test'); t.style.display = 'block';
+    ['intent', 'https', 'market'].forEach(function (k) {
+      var a = document.createElement('a'); a.href = links[k]; a.textContent = 'TEST ' + k; t.appendChild(a);
+    });
+  }
+</script>
+</body>
+</html>
